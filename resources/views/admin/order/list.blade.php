@@ -17,18 +17,20 @@
         </tr>
       </thead>
       <tbody>
-        <tr>
-          <td>1</td>
-          <td>Trịnh Tuấn Anh</td>
-          <td>0962220942</td>
-          <td>trtanh1612@gmail.com</td>
-          <td>89 Lê Đức Thọ, Mỹ Đình, Hà Nội</td>
-          <td>Giao nhanh</td>
-          <td><a class="edit" href="/admin/order/detail">Chi Tiết</a></td>
-          <td>8/7/2025</td>
-          <td><a class="confirm-order" href="">Đã xác nhận</a></td>
-          <td><a class="delete" href="">Xóa</a></td>
-        </tr>
+        @foreach ($orders as $order)
+          <tr>
+            <td>{{ $order->id }}</td>
+            <td>{{ $order->name }}</td>
+            <td>{{ $order->phone }}</td>
+            <td>{{ $order->email }}</td>
+            <td>{{ $order->address }}, {{ $order->city }}</td>
+            <td>{{ $order->note }}</td>
+            <td><a class="edit" href="/admin/order/detail/{{ $order->order_detail }}">Chi Tiết</a></td>
+            <td>{{ $order->created_at }}</td>
+            <td><a class="non-confirm-order" href="">Chưa xác nhận</a></td>
+            <td><a class="delete" href="">Xóa</a></td>
+          </tr>
+        @endforeach
       </tbody>
     </table>
   </div>

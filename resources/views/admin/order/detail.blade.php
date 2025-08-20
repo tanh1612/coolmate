@@ -14,31 +14,30 @@
         </tr>
       </thead>
       <tbody>
-        <tr>
-          <td>1</td>
-          <td>
-            <img style="width: 70px" src="{{ asset('backend/asset/img/product1.1.jpg') }}" alt="" />
-          </td>
-          <td>T-Shirt Cotton 220GSM</td>
-          <td>56,000</td>
-          <td>3</td>
-          <td>138,000</td>
-          <td><a class="delete" href="">Xóa</a></td>
-        </tr>
-        <tr>
-          <td>2</td>
-          <td>
-            <img style="width: 70px" src="{{ asset('backend/asset/img/product2.1.jpg') }}" alt="" />
-          </td>
-          <td>T-Shirt Cotton 220GSM</td>
-          <td>100,000</td>
-          <td>1</td>
-          <td>100,000</td>
-          <td><a class="delete" href="">Xóa</a></td>
-        </tr>
+        @php
+          $total = 0;
+        @endphp
+        @foreach ($products as $product)
+          <tr>
+            @php
+              $quantity = $order_detail[$product->id];
+              $price = $product->price_sale * $quantity;
+              $total += $price;
+            @endphp
+            <td>{{ $product->id }}</td>
+            <td>
+              <img style="width: 70px" src="{{ asset($product->image) }}" alt="" />
+            </td>
+            <td>{{ $product->name }}</td>
+            <td>{{ number_format($product->price_sale) }}</td>
+            <td>{{ $quantity }}</td>
+            <td>{{ number_format($price) }}</td>
+            <td><a class="delete" href="">Xóa</a></td>
+          </tr>
+        @endforeach
         <tr>
           <td style="font-weight: 700" colspan="5">Tổng cộng</td>
-          <td style="font-weight: 700">238,000</td>
+          <td style="font-weight: 700">{{ number_format($total) }}</td>
         </tr>
       </tbody>
     </table>

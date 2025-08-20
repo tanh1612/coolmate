@@ -17,8 +17,8 @@ return new class extends Migration
             $table->string('material')->nullable();
             $table->string('price_normal')->nullable();
             $table->string('price_sale')->nullable();
-            $table->string('description')->nullable();
-            $table->string('content')->nullable();
+            $table->text('description')->nullable();
+            $table->longText('content')->nullable();
             $table->string('image')->nullable();
             $table->string('images')->nullable();
             $table->timestamps();

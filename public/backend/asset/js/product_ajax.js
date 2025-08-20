@@ -56,3 +56,15 @@ $("#files").on("change", () => {
         },
     });
 });
+
+// xóa sản phẩm
+function removeRow(product_id, url) {
+    if (confirm("Bạn có chắc chắn muốn xóa sản phẩm này không?")) {
+        $.ajax({
+            url: url,
+            data: { product_id },
+            method: "GET",
+            dataType: "JSON",
+        });
+    }
+}

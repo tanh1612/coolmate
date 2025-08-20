@@ -1,4 +1,11 @@
 @extends('admin.main')
+@section('head')
+  {{-- ajax --}}
+  <meta name="csrf-token" content="{{ csrf_token() }}">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"
+    integrity="sha512-v2CJ7UaYy4JwqLDIrZUI/4hqeoQieOmAZNXBeQyjo21dadnwR+8ZaIJVT8EE2iyI61OV8e6M8PP2/4hpQINQ/g=="
+    crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+@endsection
 @section('content')
   <div class="admin__content-main--content-product-list">
     <table>
@@ -14,22 +21,29 @@
         </tr>
       </thead>
       <tbody>
-        <tr>
-          <td>1</td>
-          <td>
-            <img style="width: 70px" src="{{ asset('backend/asset/img/product1.1.jpg') }}" alt="" />
-          </td>
-          <td>T-Shirt Cotton 220GSM</td>
-          <td>120,000</td>
-          <td>60,000</td>
-          <td>2025-7-5</td>
-          <td>
-            <a class="edit" href="">Sửa</a>
-            |
-            <a class="delete" href="">Xóa</a>
-          </td>
-        </tr>
+        @foreach ($products as $product)
+          <tr>
+            <td>{{ $product->id }}</td>
+            <td>
+              <img style="width: 70px" src="{{ $product->image }}" alt="" />
+            </td>
+            <td>{{ $product->name }}</td>
+            <td>{{ number_format($product->price_normal) }}</td>
+            <td>{{ number_format($product->price_sale) }}</td>
+            <td>{{ $product->created_at }}</td>
+            <td>
+              <a class="edit" href="/admin/product/edit/{{ $product->id }}">Sửa</a>
+              |
+              <a onclick="removeRow(product_id={{ $product->id }}, url='/admin/product/delete')" class="delete"
+                href="">Xóa</a>
+            </td>
+          </tr>
+        @endforeach
       </tbody>
     </table>
   </div>
+@endsection
+@section('footer')
+  {{-- ajax --}}
+  <script src="{{ asset('backend/asset/js/product_ajax.js') }}"></script>
 @endsection

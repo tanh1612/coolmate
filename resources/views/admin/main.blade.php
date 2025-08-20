@@ -17,7 +17,7 @@
         </div>
         <div class="admin__content-main">
           <div class="admin__content-main--title">
-            <h1>Dashboard</h1>
+            <h1>{{ $title }}</h1>
           </div>
           <div class="admin__content-main--content">
             @yield('content')

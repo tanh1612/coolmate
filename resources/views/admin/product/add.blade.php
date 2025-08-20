@@ -14,12 +14,12 @@
     <div class="admin__content-main--content-product-add">
       <div class="admin__content-main--content-left">
         <div class="admin__content-main--content-two-input">
-          <input type="text" value="{{ old('name') }}" name="name" placeholder="Tên sản phẩm" />
-          <input type="text" value="{{ old('material') }}" name="material" placeholder="Chất liệu" />
+          <input type="text" name="name" placeholder="Tên sản phẩm" />
+          <input type="text" name="material" placeholder="Chất liệu" />
         </div>
         <div class="admin__content-main--content-two-input">
-          <input type="text" value="{{ old('price_normal') }}" name="price_normal" placeholder="Giá bán" />
-          <input type="text" value="{{ old('price_sale') }}" name="price_sale" placeholder="Giá giảm" />
+          <input type="text" name="price_normal" placeholder="Giá bán" />
+          <input type="text" name="price_sale" placeholder="Giá giảm" />
         </div>
         <textarea class="editor-desc" name="description" placeholder="Đặc điểm nổi bật"></textarea>
         <textarea class="editor-content" name="content" placeholder="Mô tả sản phẩm"></textarea>

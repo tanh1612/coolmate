@@ -31,7 +31,7 @@
             <a href="/admin/product/list"><i class="ri-arrow-right-s-fill"></i>Danh Sách</a>
           </li>
           <li>
-            <a href="/admin/product/add"><i class="ri-arrow-right-s-fill"></i>Thêm</a>
+            <a href="/admin/product/create"><i class="ri-arrow-right-s-fill"></i>Thêm</a>
           </li>
         </div>
       </ul>
